@@ -186,6 +186,27 @@ Nodes {
 }
 ```
 
+Launch Files can also assert environment variables for global configuration. This requires the addition of the `Environment` category, containing a dictionary of environment variable names and their values. Building on the previous example:
+
+```
+Nodes {
+    Node1 {
+        Order: 0
+        PostDelay: 0.1
+        Args: []
+    }
+    Node2 {
+        Order: 1
+        PostDelay: 0.1
+        Args: [-test,1]
+    }
+}
+
+Environment {
+    MyHostname: localhost
+    SomeOtherEnv: 123
+}
+```
 
 ## Publisher & Subscriber Channels
 
