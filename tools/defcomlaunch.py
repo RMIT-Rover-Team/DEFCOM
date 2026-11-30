@@ -153,6 +153,13 @@ if __name__ == "__main__":
         print("No Nodes defined in launch file")
         exit(1)
 
+    # Set any environment variables
+    if "Environment" in LoadedData:
+        print("Setting Environment Variables:")
+        for Env in LoadedData["Environment"]:
+            os.environ[Env] = LoadedData["Environment"][Env]
+            print("\t" + Env + " = " + LoadedData["Environment"][Env])
+
     #Extract the nodes in order
     Nodes = {}
     for Node in LoadedData["Nodes"]:
