@@ -86,8 +86,8 @@ def loadConfFile(filename: str) -> ConnectionSpecification:
     if RawFQDN[0] == "$":
         RawFQDN = RawFQDN[1:]
         RawFQDN = os.environ[RawFQDN]
-    else:
-        IP = resolveFQDN(RawFQDN)
+    
+    IP = resolveFQDN(RawFQDN)
 
     if RawPort.isdigit():
         PORT = int(RawPort)
