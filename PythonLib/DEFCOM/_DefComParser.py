@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from ._FlexibleMessageStructure import MessageStructure
 import socket
 import io
-
+import os
 
 
     
@@ -81,7 +81,13 @@ def loadConfFile(filename: str) -> ConnectionSpecification:
 
     #Decode the IP and port
     RawPort, RawFQDN = LoadedData["Name"].split("@")
-    IP = resolveFQDN(RawFQDN)
+
+    # If it is an environment variable, resolve it
+    if RawFQDN[0] == "$":
+        RawFQDN = RawFQDN[1:]
+        RawFQDN = os.environ[RawFQDN]
+    else:
+        IP = resolveFQDN(RawFQDN)
 
     if RawPort.isdigit():
         PORT = int(RawPort)
