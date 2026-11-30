@@ -84,8 +84,10 @@ def loadConfFile(filename: str) -> ConnectionSpecification:
 
     # If it is an environment variable, resolve it
     if RawFQDN[0] == "$":
-        RawFQDN = RawFQDN[1:]
-        RawFQDN = os.environ[RawFQDN]
+        if RawFQDN[1:] in os.environ:
+            RawFQDN = os.environ[RawFQDN[1:]]
+        else:
+            RawFQDN = "localhost"
     
     IP = resolveFQDN(RawFQDN)
 
