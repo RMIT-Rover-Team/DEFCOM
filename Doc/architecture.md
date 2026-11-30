@@ -42,7 +42,12 @@ DEFCOM relies entirely on maintaining a valid DNS or /etc/hosts file for resolvi
 192.168.40.2 SomeNode2
 ```
 
-It is also valid in a DEFCOM file to just directly reference the IP address of the node such as: `TestSimpleService@192.168.40.1`
+It is valid in a DEFCOM file to just directly reference the IP address of the node such as: `TestSimpleService@192.168.40.1`.
+
+The DEFCOM File format also allows the FQDN value to be derived from an environment variable. This is useful for systems that must remain portable between multiple machines or interfaces. Environment variables are denoted starting with a `$` sign. 
+
+For example:
+`TestSimpleService@$HOSTNAME`
 
 ### The Application Name
 Similarly, the application name is also resolved into a unique TCP port via hashing. 
