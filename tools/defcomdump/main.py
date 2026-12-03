@@ -111,7 +111,7 @@ class defcomdumpapp:
         con = ChannelLossyCast.LossyCastSubscriber(self.path)
         
         while True:
-            message = con.subscribe()
+            message = con.subscribe(0)
             self._dumpMessage(message)
 
     def _dumpMessage(self,message: MessageStructure):
