@@ -44,6 +44,7 @@
       - [Dependencies:](#dependencies-3)
       - [Constructor:](#constructor-3)
       - [Methods:](#methods-4)
+        - [Function: `subscribe(strictOrdering: bool)` returns `MessageStructure`](#function-subscribestrictordering-bool-returns-messagestructure)
   - [Transactional Channel](#transactional-channel)
     - [Server Channel](#server-channel)
       - [Dependencies:](#dependencies-4)
@@ -271,6 +272,9 @@ subscriberObject = LossyCastSubscriber('path/to/defcom/file')
 #### Methods:
 Refer to the Publisher / Subscriber Channel section for more information.
 
+##### Function: `subscribe(strictOrdering: bool)` returns `MessageStructure`
+Same as regular subscribe, but when parameter is set to false, the subscriber will ignore out of order message.
+This is especially useful for situations where you have multiple publishers.
 
 ## Transactional Channel
 
