@@ -61,6 +61,7 @@ class LossyCastSubscriber:
             message = self._con.getdat()
 
             if (not strictOrdering):
+                message = message[8:]
                 break
 
             #Get the sequence
