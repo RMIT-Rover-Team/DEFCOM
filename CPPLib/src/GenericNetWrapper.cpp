@@ -45,16 +45,6 @@ unsigned char* GenericNetWrapper::getdat(int bufsize) {
 // Extended buffer modes
 bool GenericNetWrapper::exsenddat(unsigned char* data, int bufsize)
 {
-    uint64_t netLength = bufsize;
-
-    // Send the length as unsigned long long
-    if (!senddat(
-            reinterpret_cast<unsigned char*>(&netLength),
-            sizeof(netLength)))
-    {
-        return false;
-    }
-
     size_t offset = 0;
 
     while (offset < bufsize)
@@ -76,37 +66,12 @@ unsigned char* GenericNetWrapper::exgetdat(int maxSize)
 {
     uint64_t length = 0;
 
-    // Read header
-    uint8_t* p = reinterpret_cast<uint8_t*>(&length);
-    size_t remaining = sizeof(length);
-
-    while (remaining > 0)
-    {
-        ssize_t r = recv(sockfd, p, remaining, 0);
-
-        if (r <= 0)
-        {
-            closeCon();
-            return nullptr;
-        }
-
-        p += r;
-        remaining -= r;
-    }
-
-    if (length > (uint64_t)maxSize)
-    {
-        printf("Packet too large (%llu bytes)\n",
-               (unsigned long long)length);
-        return nullptr;
-    }
-
     if (extbuffer == nullptr)
         extbuffer = new unsigned char[maxSize];
 
     // Read payload
-    remaining = length;
-    p = extbuffer;
+    uint64_t remaining = maxSize;
+    uint8_t* p = extbuffer;
 
     while (remaining > 0)
     {

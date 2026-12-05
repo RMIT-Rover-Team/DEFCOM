@@ -59,10 +59,6 @@ class genericNetWrapper:
   def exsenddat(self,bindat):
     # Send an extended frame
 
-    # First send the length
-    if not self.senddat(struct.pack('Q',len(bindat))):
-      return False
-
     # Now send the data frame by frame
     c = 0
     while c < len(bindat):
@@ -75,20 +71,11 @@ class genericNetWrapper:
     return True
 
   def exgetdat(self, maxbuf=1024*1024):
-    hdr = self.getdat(8)
-    if not hdr:
-        return False
-
-    length = struct.unpack('Q', hdr)[0]
-
-    if length > maxbuf:
-        print(f"Packet too large ({length} bytes), check config")
-        return False
 
     out = bytearray()
 
-    while len(out) < length:
-        remaining = length - len(out)
+    while len(out) < maxbuf:
+        remaining = maxbuf - len(out)
 
         d = self.getdat(min(8192, remaining))
         if not d:
