@@ -10,11 +10,14 @@ import shutil
 #Get the file dir
 BASE_DIR = str(Path(__file__).resolve().parent.parent)
 
+def runcommand(command):
+    subprocess.run(command.split(' '))
+
 def cleanNode(name):
     print("Cleaning ",name)
     def delIfThere(path):
         if os.path.exists(path):
-            os.system("rm -rf " + path)
+            runcommand("rm -rf " + path)
 
     #Remove the venv
     delIfThere(name + "/pyenv")
@@ -61,7 +64,7 @@ def buildCNode(name):
 
     #Nuke existig DEFCOM
     print("Cleaning old DEFCOM")
-    os.system("rm -rf " + name + "/external/DEFCOM")
+    runcommand("rm -rf " + name + "/external/DEFCOM")
 
     #Copy DEFCOM into the node
     shutil.copytree(BASE_DIR + "/CPPLib/", name + '/external/DEFCOM')
