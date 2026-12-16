@@ -85,6 +85,10 @@ unsigned char* GenericNetWrapper::exgetdat(int maxSize)
 
         if (r <= 0)
         {
+            if ((errno == EAGAIN) || (errno == EWOULDBLOCK)){ // This is a timeout so we flag it
+                throw std::runtime_error("Timeout awaiting Message");
+            }
+
             closeCon();
             return nullptr;
         }
