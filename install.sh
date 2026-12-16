@@ -14,6 +14,7 @@ chmod +x /usr/sbin/defcomtool
 chmod +x /usr/sbin/defcombuild
 chmod +x /usr/sbin/defcomlaunch
 chmod +x /usr/sbin/defcomdump
+chmod +x /usr/sbin/defcom
 
 # Init the pyenv for nodes
 cd /opt/DEFCOM/tools/

@@ -161,6 +161,10 @@ Length = 9 bytes
 
 The total packet size is the sum of all variables present in the format specification, and remains constant for every transmission.
 
+When a packet exceeds the limit of 1500 bytes, DEFCOM switches to an alternate transmission format for Transactional and Multicast (TCP) channels (Lossycast Channels will raise an oversize exception when this threshold is reached). 
+
+Packets are broken into 1500 byte chunks and sent in segments, with the final segment being undersized.
+
 ### DEFCOM Launch Files
 Follow the same syntax as a regular DEFCOM file, however, specifies the launch parameters of each node in the parent `Nodes` category.
 
