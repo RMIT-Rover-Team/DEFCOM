@@ -239,7 +239,7 @@ FOREVER LOOP:
 Operate identically to the Publisher & Subscriber channels, but allow packets to be dropped when late.
 This is designed to ensure that only the most recent information is received by the endpoint.
 
-LossyCast channels bind to the MultiCast UDP address 239.0.0.1 on the interface defined by the FQDN in the DEFCOM file (due to network quirks). This means that the FQDN and IP specified should be one hosted  on an interface by the CURRENT SYSTEM not its remote target. 
+LossyCast channels bind to a MultiCast UDP address 239.0.X.X (derived from the port number) on the interface defined by the FQDN in the DEFCOM file (due to network quirks). This means that the FQDN and IP specified should be one hosted  on an interface by the CURRENT SYSTEM not its remote target. 
 
 Membership of the group is handled by IGMP packets from the OS and handled by the routers / managed switches in the network.
 Network must have a IGMP querier service running either on switches or router hardware. A typical symptom of misconfiguration is failure to receive packets or a periodic disconnect of receivers after ~ 2 minutes. 
