@@ -1,5 +1,6 @@
 #include "comms/Multicast.hpp"
 #include "comms/GenericNetWrapper.hpp"
+#include "DefComExceptions.hpp"
 
 udpsend::udpsend(const std::string& ip, int port, int buff_size, std::string MCAST_GRP) {
     addr.sin_family = AF_INET;
@@ -43,7 +44,7 @@ udpsend::udpsend(const std::string& ip, int port, int buff_size, std::string MCA
 
 void udpsend::setPriority(int priority) {
     if (priority > 7){
-        throw std::runtime_error("Priority must be between 0 and 7");
+        PriorityException();
     }
     // Set the priority
     unsigned char tos = priMap[priority];
@@ -99,7 +100,7 @@ unsigned char* udpget::getdat() {
     ssize_t len = recv(sock, buffer, buff_size, 0);
 
     if (len < 0){
-        throw std::runtime_error("Timeout Receiving Datagram");
+        throw TimeoutException();
     }
     return buffer;
 }

@@ -1,6 +1,6 @@
 #Publish code
 from DEFCOM import ChannelLossyCast
-from DEFCOM import Exceptions
+from DEFCOM import DefComExceptions
 import time
 
 if __name__ == "__main__":
@@ -10,5 +10,5 @@ if __name__ == "__main__":
         try:
             message = subscriber.subscribe()
             print("One is: {} Two is: {}".format(message.getInt("One"), message.getFloat("Two")))
-        except Exceptions.TimeoutException:
+        except DefComExceptions.TimeoutException:
             print("Timeout")

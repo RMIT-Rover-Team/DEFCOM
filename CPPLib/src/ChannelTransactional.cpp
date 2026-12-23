@@ -144,7 +144,7 @@ void TXServerChannel::start(){
 
 
 // Client Stuff
-TXClientChannel::TXClientChannel(std::string defComFile, int timeoutMS = 0){
+TXClientChannel::TXClientChannel(std::string defComFile, int timeoutMS){
     //Load the comms definitions
     this->definition = loadConfFile(defComFile);
 

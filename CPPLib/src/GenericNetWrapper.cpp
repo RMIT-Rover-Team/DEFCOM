@@ -8,6 +8,7 @@
 #include <sys/socket.h>
 #include <sys/time.h>
 #include <stdint.h>
+#include "DefComExceptions.hpp"
 
 
 bool GenericNetWrapper::senddat(unsigned char* data, int bufsize) {
@@ -33,7 +34,7 @@ unsigned char* GenericNetWrapper::getdat(int bufsize) {
     ssize_t rec = recv(sockfd, buffer, bufsize, 0);
     if (rec <= 0) { 
         if ((errno == EAGAIN) || (errno == EWOULDBLOCK)){ // This is a timeout so we flag it
-            throw std::runtime_error("Timeout awaiting Message");
+            throw TimeoutException();
         }
         // otherwise Connection closed
         this->closeCon(); 
@@ -86,7 +87,7 @@ unsigned char* GenericNetWrapper::exgetdat(int maxSize)
         if (r <= 0)
         {
             if ((errno == EAGAIN) || (errno == EWOULDBLOCK)){ // This is a timeout so we flag it
-                throw std::runtime_error("Timeout awaiting Message");
+                throw TimeoutException();
             }
 
             closeCon();
@@ -128,7 +129,7 @@ ConnInfo GenericNetWrapper::report(){
 
 void GenericNetWrapper::setPriority(int priority) {
     if (priority > 7){
-        throw std::runtime_error("Priority must be between 0 and 7");
+        throw PriorityException();
     }
     // Set the priority
     unsigned char tos = priMap[priority];
