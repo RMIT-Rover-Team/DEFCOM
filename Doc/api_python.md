@@ -208,9 +208,10 @@ from DEFCOM.ChannelMulticast import MulticastSubscriber
 
 #### Constructor:
 
-A Subscriber object must be created with the path to the DEFCOM file:
+A Subscriber object must be created with the path to the DEFCOM file and an optional timeout in milliseconds:
 ```python
 subscriberObject = MulticastSubscriber('path/to/defcom/file')
+subscriberObject = MulticastSubscriber('path/to/defcom/file', 1000)
 ```
 
 #### Methods:
@@ -226,6 +227,8 @@ This will return a message object that can be extracted by the client process as
 ```python
 localVariable = myMessage.getChar('VA',1)
 ```
+
+If a timeout has been specified, this function may throw a `TimeoutException` from `DefComExceptions.py` as appropriate.
 
 ## Lossy Publisher / Subscriber Channel
 
@@ -264,9 +267,10 @@ from DEFCOM.ChannelLossyCast import LossyCastSubscriber
 
 #### Constructor:
 
-A Subscriber object must be created with the path to the DEFCOM file:
+A Subscriber object must be created with the path to the DEFCOM file and an optional timeout in milliseconds:
 ```python
 subscriberObject = LossyCastSubscriber('path/to/defcom/file')
+subscriberObject = LossyCastSubscriber('path/to/defcom/file', 1000)
 ```
 
 #### Methods:

@@ -212,9 +212,10 @@ Must import the following:
 
 #### Constructor:
 
-A Subscriber object must be created with the path to the DEFCOM file:
+A Subscriber object must be created with the path to the DEFCOM file and an optional timeout in milliseconds:
 ```c++
 MulticastSubscriber subscriberObject("path/to/defcom/file");
+MulticastSubscriber subscriberObject("path/to/defcom/file", 1000);
 ```
 
 #### Methods:
@@ -230,6 +231,8 @@ This will return a message object that can be extracted by the client process as
 ```c++
 localVariable = myMessage.getChar("VA",1)
 ```
+
+If a timeout has been specified, this function may throw a `TimeoutException` from `DefComExceptions.hpp` as appropriate.
 
 ## Lossy Publisher / Subscriber Channel
 
@@ -270,9 +273,10 @@ Must import the following:
 
 #### Constructor:
 
-A Subscriber object must be created with the path to the DEFCOM file:
+A Subscriber object must be created with the path to the DEFCOM file and an optional timeout in milliseconds:
 ```c++
 LossyCastSubscriber subscriberObject("path/to/defcom/file");
+LossyCastSubscriber subscriberObject("path/to/defcom/file", 1000);
 ```
 
 #### Methods:
